@@ -1,0 +1,253 @@
+/* =====================================================
+   GLOBAL BACKGROUND & BASE STYLES
+===================================================== */
+html, body {
+  margin:0; padding:0;
+  width:100%; height:100%;
+  background:linear-gradient(135deg,#050417,#071233,#050417);
+  font-family:Inter, Arial, sans-serif;
+  color:#dff6ff;
+  overflow:hidden;
+}
+
+/* =====================================================
+   CENTERING UTILITY
+===================================================== */
+.screen-center{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  text-align:center;
+}
+
+/* =====================================================
+   TITLE & SUBTITLE
+===================================================== */
+.title{
+  font-size:58px;
+  font-weight:800;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  margin-bottom:8px;
+  text-shadow:0 0 14px rgba(0,255,255,.35);
+}
+.subtitle{
+  font-size:15px;
+  opacity:.85;
+  margin-bottom:22px;
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+.btn{
+  display:inline-block;
+  padding:11px 26px;
+  border-radius:11px;
+  text-decoration:none;
+  font-size:15px;
+  font-weight:700;
+  transition:all .15s ease;
+}
+.btn-start{
+  background:linear-gradient(135deg,#00f0ff,#00c8ff);
+  color:#00121a;
+  margin-right:8px;
+  box-shadow:0 0 20px rgba(0,200,255,.35);
+}
+.btn-rules{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);
+  color:#dff6ff;
+}
+.btn:hover{
+  transform:scale(0.97);
+}
+
+/* =====================================================
+   RULES BOX (ENLARGED + AUTO SCALE)
+===================================================== */
+.rules-box{
+  background:rgba(0,0,25,0.92);
+  padding:26px 28px 28px;
+  border-radius:18px;
+  border:1px solid rgba(0,180,255,.35);
+  box-shadow:
+    0 0 36px rgba(0,150,255,.28),
+    inset 0 0 22px rgba(0,150,255,.1);
+
+  width:400px;            /* ⬅️ LEBIH BESAR */
+  max-width:95%;
+  text-align:left;
+
+  max-height:90vh;
+  transform-origin:center;
+}
+
+/* AUTO SCALE BERDASARKAN TINGGI LAYAR (HALUS) */
+@media (max-height: 820px){
+  .rules-box{ transform: scale(0.97); }
+}
+@media (max-height: 740px){
+  .rules-box{ transform: scale(0.93); }
+}
+@media (max-height: 660px){
+  .rules-box{ transform: scale(0.89); }
+}
+
+/* =====================================================
+   RULES TITLE
+===================================================== */
+.rules-box h2{
+  text-align:center;
+  font-size:24px;
+  letter-spacing:2px;
+  margin-bottom:16px;
+  text-shadow:0 0 12px rgba(0,255,255,.4);
+}
+
+/* =====================================================
+   RULE SECTIONS
+===================================================== */
+.rules-section{
+  margin-bottom:12px;
+  padding-bottom:10px;
+  border-bottom:1px dashed rgba(0,255,255,.16);
+}
+.rules-section:last-of-type{
+  border-bottom:none;
+}
+
+/* rule row */
+.rule-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:6px 0;
+  font-size:14px;
+}
+
+/* key badge */
+.rule-key{
+  min-width:34px;
+  padding:5px 6px;
+  text-align:center;
+
+  background:rgba(0,200,255,.24);
+  border:1px solid rgba(0,200,255,.45);
+  border-radius:7px;
+
+  font-weight:800;
+  font-size:13px;
+  color:#c8fbff;
+  box-shadow:0 0 10px rgba(0,200,255,.28);
+}
+
+.rule-key.wide{
+  min-width:66px;
+}
+
+/* rule text */
+.rule-text{
+  color:#e8fdff;
+}
+.rule-text small{
+  opacity:.75;
+  font-size:12px;
+  margin-left:6px;
+}
+
+/* =====================================================
+   MOUSE CONTROLS (LEFT-ALIGNED)
+===================================================== */
+.rules-section.mouse{
+  border-bottom:none;
+  padding-top:4px;
+}
+
+.mouse-item{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+  margin:6px 0;
+  font-size:13px;
+}
+
+/* mouse badge */
+.mouse-key{
+  min-width:60px;
+  padding:6px 10px;
+  text-align:center;
+
+  border-radius:999px;
+  font-weight:800;
+  font-size:12px;
+  letter-spacing:1px;
+
+  background:rgba(0,180,255,.2);
+  border:1px solid rgba(0,180,255,.38);
+  color:#d8fbff;
+
+  box-shadow:
+    0 0 10px rgba(0,180,255,.28),
+    inset 0 0 6px rgba(0,180,255,.15);
+}
+
+.mouse-key.left{
+  background:rgba(0,220,255,.22);
+}
+.mouse-key.right{
+  background:rgba(255,80,80,.2);
+  border-color:rgba(255,80,80,.45);
+  color:#ffdede;
+}
+
+/* =====================================================
+   BACK BUTTON
+===================================================== */
+.btn-back{
+  display:block;
+  margin:18px auto 0;
+  text-align:center;
+  padding:11px 26px;
+  font-size:14px;
+}
+
+/* =====================================================
+   GAME CANVAS
+===================================================== */
+.game-container{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  height:100%;
+  position:relative;
+}
+
+canvas{
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+}
+
+/* holo grid */
+.game-container::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg, rgba(0,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(rgba(0,255,255,0.05) 1px, transparent 1px);
+  background-size:40px 40px;
+  animation:gridMove 12s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes gridMove{
+  from{background-position:0 0;}
+  to{background-position:40px 40px;}
+}
